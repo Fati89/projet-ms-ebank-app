@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Accounts } from './accounts/accounts';
 import { BotUi } from './bot-ui/bot-ui';
 import { roleGuard } from './guards/role-guard';
+import { Unauthorized } from './unauthorized/unauthorized';
 
 export const routes: Routes = [
   {

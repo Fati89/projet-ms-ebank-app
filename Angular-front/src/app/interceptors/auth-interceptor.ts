@@ -1,19 +1,26 @@
+
 import { HttpInterceptorFn } from '@angular/common/http';
+import { from, switchMap } from 'rxjs';
 import { keycloak } from '../keycloak.config';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
-  const token = keycloak.token;
+  return from(keycloak.updateToken(30)).pipe(
+    switchMap(() => {
 
-  if (token) {
-    const authReq = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`
+      const token = keycloak.token;
+
+      if (!token) {
+        return next(req);
       }
-    });
 
-    return next(authReq);
-  }
+      const authReq = req.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`
+        }
+      });
 
-  return next(req);
+      return next(authReq);
+    })
+  );
 };
