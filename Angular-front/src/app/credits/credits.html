@@ -1,0 +1,82 @@
+
+<div class="container py-4">
+
+  <h2>Demande de crédit</h2>
+
+  <div class="card p-4 mb-4">
+    <form (ngSubmit)="submitCredit()">
+
+      <div class="mb-3">
+        <label class="form-label">Montant demandé (MAD)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="amount"
+          [(ngModel)]="amount"
+          min="1"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Durée (en mois)</label>
+        <input
+          type="number"
+          class="form-control"
+          name="duration"
+          [(ngModel)]="duration"
+          min="1"
+          required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Confirmer la demande
+      </button>
+
+    </form>
+
+    @if (message) {
+      <div class="alert alert-success mt-3">{{ message }}</div>
+    }
+
+    @if (error) {
+      <div class="alert alert-danger mt-3">{{ error }}</div>
+    }
+  </div>
+
+  <h3>Mes demandes</h3>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th>Référence</th>
+        <th>Montant</th>
+        <th>Durée</th>
+        <th>Statut</th>
+        <th>Date de dépôt</th>
+        <th>Motif de décision</th>
+      </tr>
+      </thead>
+
+      <tbody>
+        @for (credit of credits; track credit.id) {
+          <tr>
+            <td>{{ credit.reference }}</td>
+            <td>{{ credit.amount }} MAD</td>
+            <td>{{ credit.duration }} mois</td>
+            <td>{{ credit.status }}</td>
+            <td>{{ credit.createdAt }}</td>
+            <td>{{ credit.decisionReason || '-' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="text-center">
+              Aucune demande enregistrée.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>

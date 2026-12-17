@@ -1,0 +1,105 @@
+
+<div class="container py-4">
+
+  <h2>Gestion des demandes de crédit</h2>
+
+  @if (message) {
+    <div class="alert alert-success">{{ message }}</div>
+  }
+
+  @if (error) {
+    <div class="alert alert-danger">{{ error }}</div>
+  }
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th>Référence</th>
+        <th>Client</th>
+        <th>Montant</th>
+        <th>Durée</th>
+        <th>Statut</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+
+      <tbody>
+        @for (credit of credits; track credit.id) {
+          <tr>
+            <td>{{ credit.reference }}</td>
+            <td>{{ credit.customerId }}</td>
+            <td>{{ credit.amount }} MAD</td>
+            <td>{{ credit.duration }} mois</td>
+            <td>{{ credit.status }}</td>
+            <td>
+              @if (credit.status === 'PENDING') {
+                <button
+                  class="btn btn-primary btn-sm"
+                  (click)="selectCredit(credit)">
+                  Traiter
+                </button>
+              } @else {
+                Décision prise
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="text-center">
+              Aucune demande.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (selectedCredit) {
+    <div class="card p-4 mt-4">
+      <h4>Traiter la demande {{ selectedCredit.reference }}</h4>
+
+      <p>Montant : {{ selectedCredit.amount }} MAD</p>
+      <p>Durée : {{ selectedCredit.duration }} mois</p>
+
+      <form (ngSubmit)="submitDecision()">
+
+        <div class="mb-3">
+          <label class="form-label">Décision</label>
+          <select
+            class="form-select"
+            name="decisionStatus"
+            [(ngModel)]="decisionStatus">
+
+            <option value="ACCEPTED">Accepter</option>
+            <option value="REJECTED">Refuser</option>
+
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Motif de décision</label>
+          <textarea
+            class="form-control"
+            name="decisionReason"
+            [(ngModel)]="decisionReason"
+            required>
+          </textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+          Confirmer la décision
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary ms-2"
+          (click)="selectedCredit = null">
+          Annuler
+        </button>
+
+      </form>
+    </div>
+  }
+
+</div>
