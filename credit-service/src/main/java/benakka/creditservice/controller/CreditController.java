@@ -18,16 +18,15 @@ public class CreditController {
 
     private final CreditService creditService;
 
-    @PostMapping
+    @PostMapping("/add")
     public Credit createCredit(@RequestBody CreditRequestDTO dto) {
 
         Credit credit = new Credit();
         credit.setAmount(dto.amount());
         credit.setDuration(dto.duration());
+        credit.setCustomerId(dto.customerId());
 
-        String customerId = "C1";
-
-        return creditService.createCredit(credit, customerId);
+        return creditService.createCredit(credit);
     }
 
     @GetMapping("/customer/{customerId}")

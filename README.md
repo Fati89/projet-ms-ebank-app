@@ -53,3 +53,10 @@
 ### Interface de Bot
 ![img_16.png](img_16.png)
 ![img_17.png](img_17.png)
+
+## Credit-service
+![img_22.png](img_22.png)
+### créer credit
+![img_20.png](img_20.png)
+### consulter les cridits
+![img_21.png](img_21.png)

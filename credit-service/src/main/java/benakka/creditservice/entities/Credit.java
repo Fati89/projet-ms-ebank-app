@@ -13,7 +13,7 @@ public class Credit {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String reference;
-    private String customerId;
+    private Long customerId;
     private BigDecimal amount;
     private Integer duration;
     private CreditStatus status;

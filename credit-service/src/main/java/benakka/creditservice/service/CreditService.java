@@ -21,9 +21,8 @@ public class CreditService {
 
     private final CreditRepository creditRepository;
 
-    public Credit createCredit(Credit credit, String customerId) {
+    public Credit createCredit(Credit credit) {
         credit.setReference("CR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
-        credit.setCustomerId(customerId);
         credit.setStatus(CreditStatus.PENDING);
         return creditRepository.save(credit);
     }

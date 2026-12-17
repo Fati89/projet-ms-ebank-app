@@ -4,5 +4,6 @@ import java.math.BigDecimal;
 
 public record CreditRequestDTO(
         BigDecimal amount,
-        Integer duration
+        Integer duration,
+        Long customerId
 ) {}
