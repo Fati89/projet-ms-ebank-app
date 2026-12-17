@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor @Builder
@@ -18,6 +19,8 @@ public class Credit {
     private Integer duration;
     private CreditStatus status;
     private String decisionReason;
+    private LocalDateTime createdAt;
+    private LocalDateTime decisionAt;
     @Transient
     Customer customer;
 }

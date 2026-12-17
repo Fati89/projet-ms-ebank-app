@@ -60,3 +60,8 @@
 ![img_20.png](img_20.png)
 ### consulter les cridits
 ![img_21.png](img_21.png)
+### decision
+![img_23.png](img_23.png)
+
+## Security Keycloack
+![img_24.png](img_24.png)

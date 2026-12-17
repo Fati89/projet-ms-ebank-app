@@ -4,6 +4,7 @@ import benakka.creditservice.entities.Credit;
 import benakka.creditservice.enums.CreditStatus;
 import benakka.creditservice.repository.CreditRepository;
 
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,6 +26,8 @@ public class CreditService {
     public Credit createCredit(Credit credit) {
         credit.setReference("CR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
         credit.setStatus(CreditStatus.PENDING);
+        credit.setCreatedAt(LocalDateTime.now());
+        credit.setDecisionAt(LocalDateTime.now());
         return creditRepository.save(credit);
     }
 
