@@ -50,6 +50,6 @@
 
 ![img_15.png](img_15.png)
 
-### interface de Bot
+### Interface de Bot
 ![img_16.png](img_16.png)
 ![img_17.png](img_17.png)
