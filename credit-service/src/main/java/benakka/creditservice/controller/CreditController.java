@@ -22,12 +22,13 @@ public class CreditController {
 
     @PostMapping("/add")
     @PreAuthorize("hasAnyAuthority('CLIENT')")
-    public Credit createCredit(@RequestBody CreditRequestDTO dto) {
+    public Credit createCredit(@RequestBody CreditRequestDTO dto, Long customerId) {
 
+        customerId = new Long(1);
         Credit credit = new Credit();
         credit.setAmount(dto.amount());
         credit.setDuration(dto.duration());
-        credit.setCustomerId(dto.customerId());
+        credit.setCustomerId(customerId);
 
         return creditService.createCredit(credit);
     }

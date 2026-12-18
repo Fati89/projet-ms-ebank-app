@@ -22,16 +22,23 @@
         <li class="nav-item">
           <a class="nav-link active" routerLink="/">Home</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/accounts">Accounts</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/bot">Bot</a>
-        </li><li class="nav-item">
-          <a routerLink="/credits">Mes crédits</a>
-        </li><li class="nav-item">
-          <a routerLink="/credit-management">Gestion des crédits</a>
-        </li>
+        @if (authService.isConseiller()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/accounts">Accounts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/bot">Bot</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/credit-management">Gestion des crédits</a>
+          </li>
+        }
+
+        @if (authService.isClient()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/credits">Mes crédits</a>
+          </li>
+        }
 
       </ul>
 

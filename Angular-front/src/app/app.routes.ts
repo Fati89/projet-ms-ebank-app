@@ -11,13 +11,13 @@ export const routes: Routes = [
     path: 'accounts',
     component: Accounts,
     canActivate: [roleGuard],
-    data: { role: 'CLIENT' }
+    data: { role: 'CONSEILLER' }
   },
   {
     path: 'bot',
     component: BotUi,
     canActivate: [roleGuard],
-    data: { role: 'CLIENT' }
+    data: { role: 'CONSEILLER' }
   },
   {
     path: 'unauthorized',

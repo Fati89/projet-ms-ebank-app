@@ -22,30 +22,49 @@ public class SecurityConfig {
 
                 .authorizeExchange(exchange -> exchange
 
-                        // Crédit
-                        .pathMatchers(HttpMethod.POST, "/credits/add")
+                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                        // Création d'une demande de crédit
+                        .pathMatchers(HttpMethod.POST,
+                                "/CREDIT-SERVICE/credits/add")
                         .hasAuthority("CLIENT")
 
-                        .pathMatchers(HttpMethod.GET, "/credits/my-credits")
+                        // Consultation des crédits d'un client
+                        .pathMatchers(HttpMethod.GET,
+                                "/CREDIT-SERVICE/credits/customer/**")
                         .hasAuthority("CLIENT")
 
-                        .pathMatchers("/credits/all")
+                        // Consultation de toutes les demandes
+                        .pathMatchers(HttpMethod.GET,
+                                "/CREDIT-SERVICE/credits")
                         .hasAuthority("CONSEILLER")
 
-                        .pathMatchers("/credits/decision/**")
+                        // Prise de décision par le conseiller
+                        .pathMatchers(HttpMethod.PUT,
+                                "/CREDIT-SERVICE/credits/*/decision")
                         .hasAuthority("CONSEILLER")
 
-                        // Autres endpoints : utilisateur authentifié
-                        .pathMatchers("/customers/**", "/accounts/**")
+                        // Test de l'authentification
+                        .pathMatchers(HttpMethod.GET,
+                                "/CREDIT-SERVICE/credits/auth")
                         .authenticated()
 
-                        // Tout le reste nécessite une authentification
-                        .anyExchange()
-                        .authenticated()
+                        // Consultation d'un crédit
+                        .pathMatchers(HttpMethod.GET,
+                                "/CREDIT-SERVICE/credits/*")
+                        .hasAnyAuthority("CLIENT", "CONSEILLER")
+
+                        // Autres services
+                        .pathMatchers("/CUSTOMER-SERVICE/**",
+                                "/EBANK-SERVICE/**")
+                        .hasAuthority("CONSEILLER")
+
+                        .anyExchange().authenticated()
                 )
 
                 .oauth2ResourceServer(oauth2 -> oauth2
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(new JwtAuthConverter()))
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(
+                                jwtAuthConverter))
                 )
 
                 .build();

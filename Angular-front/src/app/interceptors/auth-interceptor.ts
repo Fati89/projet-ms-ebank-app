@@ -10,9 +10,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
       const token = keycloak.token;
 
+      console.log("KEYCLOAK TOKEN :", token ? "Présent" : "Absent");
+
       if (!token) {
         return next(req);
       }
+
+      console.log("Envoi de la requête avec JWT :", req.url);
 
       const authReq = req.clone({
         setHeaders: {

@@ -14,11 +14,13 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class JwtAuthConverter
-        implements Converter<Jwt, Mono<AbstractAuthenticationToken>> {
+public class JwtAuthConverter implements Converter<Jwt, Mono<AbstractAuthenticationToken>> {
 
     @Override
     public Mono<AbstractAuthenticationToken> convert(Jwt jwt) {
+
+        System.out.println("========== JWT CONVERTER APPELE ==========");
+        System.out.println("Username : " + jwt.getSubject());
 
         Map<String, Object> realmAccess =
                 jwt.getClaimAsMap("realm_access");
@@ -28,6 +30,8 @@ public class JwtAuthConverter
                 : (List<String>) realmAccess.getOrDefault(
                 "roles", List.of()
         );
+
+        System.out.println("Roles JWT : " + roles);
 
         Collection<SimpleGrantedAuthority> authorities =
                 roles.stream()
