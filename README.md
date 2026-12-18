@@ -72,3 +72,12 @@
 ### page 403
 client essai de se connecter à (/acconts)
 ![img_27.png](img_27.png)
+### demande de client
+![img_29.png](img_29.png)
+### gestion de demande pour le conseiller
+![img_30.png](img_30.png)
+click sur le boutton Traiter
+![img_31.png](img_31.png)
+après avoir accepter
+![img_32.png](img_32.png)
+![img_33.png](img_33.png)

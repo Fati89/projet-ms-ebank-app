@@ -27,11 +27,10 @@ public class CreditService {
         credit.setReference("CR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
         credit.setStatus(CreditStatus.PENDING);
         credit.setCreatedAt(LocalDateTime.now());
-        credit.setDecisionAt(LocalDateTime.now());
         return creditRepository.save(credit);
     }
 
-    public List<Credit> getCreditsByCustomer(String customerId) {
+    public List<Credit> getCreditsByCustomer(Long customerId) {
         return creditRepository.findByCustomerId(customerId);
     }
 
@@ -60,6 +59,7 @@ public class CreditService {
 
         credit.setStatus(decision);
         credit.setDecisionReason(reason);
+        credit.setDecisionAt(LocalDateTime.now());
 
         return creditRepository.save(credit);
     }

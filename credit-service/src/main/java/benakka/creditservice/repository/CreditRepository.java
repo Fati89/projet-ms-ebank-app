@@ -9,7 +9,7 @@ import java.util.Optional;
 
 public interface CreditRepository extends JpaRepository<Credit, Long> {
 
-    List<Credit> findByCustomerId(String customerId);
+    List<Credit> findByCustomerId(Long customerId);
     Optional<Credit> findByReference(String reference);
     boolean existsByReference(String reference);
 }

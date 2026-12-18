@@ -19,7 +19,7 @@ public class EbankServiceApplication {
     @Bean
     CommandLineRunner start(BankAccountService bankAccountService) {
         return args -> {
-            for (int i = 1; i < 4; i++) {
+            for (int i = 1; i < 3; i++) {
                 for (int j = 0; j < 5; j++) {
                     bankAccountService.save(BankAccount.builder()
                                     .type(Math.random()>0.5? "CURRENT-ACCOUNT":"SAVING-ACCOUNT")

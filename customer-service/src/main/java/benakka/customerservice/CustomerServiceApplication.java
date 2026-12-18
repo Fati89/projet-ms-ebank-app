@@ -14,14 +14,20 @@ public class CustomerServiceApplication {
         SpringApplication.run(CustomerServiceApplication.class, args);
     }
     @Bean
-    CommandLineRunner start(CustomerRepository customerRepository){
+    CommandLineRunner start(CustomerRepository customerRepository) {
         return args -> {
+
             customerRepository.save(Customer.builder()
-                    .name("Mohamed").email("med@gmail.com").build());
+                    .name("Client")
+                    .email("imane@gmail.com")
+                    .keycloakId("ef1b7336-1801-4798-bdc0-cfa46046028a")
+                    .build());
+
             customerRepository.save(Customer.builder()
-                    .name("Imane").email("imane@gmail.com").build());
-            customerRepository.save(Customer.builder()
-                    .name("Yassine").email("yassine@gmail.com").build());
+                    .name("Conseiller")
+                    .email("fati@gmail.com")
+                    .keycloakId("00a91021-94e3-4842-b967-2fd0d3090b59")
+                    .build());
         };
     }
 }
