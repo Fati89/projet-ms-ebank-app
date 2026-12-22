@@ -54,6 +54,12 @@ public class SecurityConfig {
                                 "/CREDIT-SERVICE/credits/*")
                         .hasAnyAuthority("CLIENT", "CONSEILLER")
 
+                        .pathMatchers(
+                                HttpMethod.POST,
+                                "/CUSTOMER-SERVICE/customers/telegram/generate-code"
+                        )
+                        .hasAuthority("CLIENT")
+
                         // Autres services
                         .pathMatchers("/CUSTOMER-SERVICE/**",
                                 "/EBANK-SERVICE/**")

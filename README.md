@@ -81,3 +81,16 @@ click sur le boutton Traiter
 après avoir accepter
 ![img_32.png](img_32.png)
 ![img_33.png](img_33.png)
+
+## Telegram
+client mcp avec le role TELEGRAM_LINK
+![img_34.png](img_34.png)
+
+ajout de la partie où le client genere un code qui lui permet d'associer ton compte Telegram à ton compte E‑Bank
+![img_35.png](img_35.png)
+
+tester le bot
+![img_36.png](img_36.png)
+
+demande ajoutée
+![img_37.png](img_37.png)

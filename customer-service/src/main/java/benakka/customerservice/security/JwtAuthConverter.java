@@ -10,21 +10,35 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtGra
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Component
+public class JwtAuthConverter
+        implements Converter<Jwt, AbstractAuthenticationToken> {
 
-public class JwtAuthConverter implements Converter<Jwt, AbstractAuthenticationToken> {
-    private final JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter=new JwtGrantedAuthoritiesConverter();
+    private static final String EBANK_MCP_CLIENT = "ebank-mcp-client";
+
+    private final JwtGrantedAuthoritiesConverter scopesConverter =
+            new JwtGrantedAuthoritiesConverter();
+
     @Override
     public AbstractAuthenticationToken convert(Jwt jwt) {
-        Collection<GrantedAuthority> authorities = (Collection<GrantedAuthority>) Stream.concat(
-                jwtGrantedAuthoritiesConverter.convert(jwt).stream(),
-                extractResourceRoles(jwt).stream()
-        ).collect(Collectors.toSet());
+        Set<GrantedAuthority> authorities = new HashSet<>();
+
+        Collection<GrantedAuthority> scopes = scopesConverter.convert(jwt);
+        if (scopes != null) {
+            authorities.addAll(scopes);
+        }
+
+        addRoles(jwt.getClaims().get("realm_access"), authorities);
+
+        Object resourceAccessClaim = jwt.getClaims().get("resource_access");
+        if (resourceAccessClaim instanceof Map<?, ?> resourceAccess) {
+            addRoles(resourceAccess.get(EBANK_MCP_CLIENT), authorities);
+        }
+
         return new JwtAuthenticationToken(
                 jwt,
                 authorities,
@@ -32,17 +46,21 @@ public class JwtAuthConverter implements Converter<Jwt, AbstractAuthenticationTo
         );
     }
 
-    private Collection<GrantedAuthority> extractResourceRoles(Jwt jwt) {
-        Map<String, Object> realmAccess;
-        Collection<String> roles;
-        if (jwt.getClaim("realm_access") == null) {
-            return Set.of();
+    private static void addRoles(
+            Object accessClaim,
+            Set<GrantedAuthority> authorities
+    ) {
+        if (!(accessClaim instanceof Map<?, ?> access)) {
+            return;
         }
-        realmAccess = jwt.getClaim("realm_access");
 
-        roles = (Collection<String>) realmAccess.get("roles");
-        return roles.stream()
-                .map(role -> new SimpleGrantedAuthority(role))
-                .collect(Collectors.toSet());
+        Object rolesClaim = access.get("roles");
+        if (rolesClaim instanceof Collection<?> roles) {
+            roles.stream()
+                    .filter(String.class::isInstance)
+                    .map(String.class::cast)
+                    .map(SimpleGrantedAuthority::new)
+                    .forEach(authorities::add);
+        }
     }
 }

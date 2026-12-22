@@ -29,22 +29,32 @@ public class EbankAiAgent {
                 .build();
     }
 
-    public String chat(String query) {
+    public String chat(String query, String conversationId) {
 
-        return chatClient.prompt()
-                .user(query)
-                .options(OpenAiChatOptions.builder().extraBody(Map.of("include_reasoning", false)))
-                .advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, "1"))
-                .call()
-                .content();
+    return chatClient.prompt()
+            .user(query)
+            .options(OpenAiChatOptions.builder()
+                    .extraBody(Map.of("include_reasoning", false)))
+            .advisors(advisor -> advisor.param(
+                    ChatMemory.CONVERSATION_ID,
+                    conversationId
+            ))
+            .call()
+            .content();
     }
 
 
-    public Flux<String> chatStream(String query){
+    public Flux<String> chatStream(String query, String conversationId) {
+
         return chatClient.prompt(query)
-                .options(OpenAiChatOptions.builder().extraBody(Map.of("include_reasoning", false)))
-                .advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, "1"))
-                .stream().content();
+                .options(OpenAiChatOptions.builder()
+                        .extraBody(Map.of("include_reasoning", false)))
+                .advisors(advisor -> advisor.param(
+                        ChatMemory.CONVERSATION_ID,
+                        conversationId
+                ))
+                .stream()
+                .content();
     }
 }
 

@@ -4,6 +4,31 @@
   <h2>Demande de crédit</h2>
 
   <div class="card p-4 mb-4">
+    <h3>Lier mon compte Telegram</h3>
+    <p>
+      Génère un code valable 5 minutes, puis envoie
+      <strong>/link CODE</strong> au bot en conversation privée.
+    </p>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      (click)="generateTelegramLinkCode()">
+      Générer un code
+    </button>
+
+    @if (telegramLinkCode) {
+      <p class="alert alert-info mt-3">
+        Ton code : <strong>{{ telegramLinkCode }}</strong>
+      </p>
+    }
+
+    @if (telegramLinkError) {
+      <p class="alert alert-danger mt-3">{{ telegramLinkError }}</p>
+    }
+  </div>
+
+  <div class="card p-4 mb-4">
     <form (ngSubmit)="submitCredit()">
 
       <div class="mb-3">
@@ -62,6 +87,7 @@
         @for (credit of credits; track credit.id) {
 
           <tr>
+
             <td>{{ credit.reference }}</td>
             <td>{{ credit.amount }} MAD</td>
             <td>{{ credit.duration }} mois</td>

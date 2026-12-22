@@ -3,6 +3,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CreditService } from '../services/credit';
 import { Credit } from '../model/credit.model';
+import { TelegramLinkService } from '../services/telegram-link';
 
 @Component({
   selector: 'app-credits',
@@ -14,6 +15,22 @@ import { Credit } from '../model/credit.model';
 export class Credits implements OnInit {
 
   private creditService = inject(CreditService);
+  private telegramLinkService = inject(TelegramLinkService);
+
+  telegramLinkCode: string | null = null;
+  telegramLinkError = '';
+
+  generateTelegramLinkCode(): void {
+    this.telegramLinkCode = null;
+    this.telegramLinkError = '';
+
+    this.telegramLinkService.generateCode().subscribe({
+      next: response => this.telegramLinkCode = response.code,
+      error: () => {
+        this.telegramLinkError = 'Impossible de générer le code Telegram.';
+      }
+    });
+  }
 
   amount: number | null = null;
   duration: number | null = null;

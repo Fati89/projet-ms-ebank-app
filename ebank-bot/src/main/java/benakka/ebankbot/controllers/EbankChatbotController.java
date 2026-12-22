@@ -24,13 +24,13 @@ public class EbankChatbotController {
     }
 
     @GetMapping(value = "/chat", produces = MediaType.TEXT_PLAIN_VALUE)
-    public String chat(@RequestParam(name="query", defaultValue="Bonjour") String query) {
-        return ebankAiAgent.chat(query);
+    public String chat(@RequestParam(name="query", defaultValue="Bonjour") String query, @RequestParam(name = "conversationId", defaultValue = "test") String conversationId) {
+        return ebankAiAgent.chat(query, conversationId);
     }
 
     @GetMapping(value = "/chatStream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> chatStream(@RequestParam(name="query", defaultValue="Bonjour") String query){
-        return ebankAiAgent.chatStream(query);
+    public Flux<String> chatStream(@RequestParam(name="query", defaultValue="Bonjour") String query, @RequestParam(name = "conversationId", defaultValue = "test") String conversationId){
+        return ebankAiAgent.chatStream(query, conversationId);
     }
 
 }
