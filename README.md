@@ -97,3 +97,9 @@ tester le bot
 
 demande ajoutée
 ![img_37.png](img_37.png)
+
+demande non confirmer (interrompue) ne s'ajoute pas
+![img_40.png](img_40.png)
+
+#### Suivi des demandes via Telegram
+![img_41.png](img_41.png)

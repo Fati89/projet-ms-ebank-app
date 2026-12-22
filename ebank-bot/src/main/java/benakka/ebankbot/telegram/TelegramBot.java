@@ -96,6 +96,19 @@ public class TelegramBot extends TelegramLongPollingBot {
                 return;
             }
 
+            if ("/mes-demandes".equalsIgnoreCase(text)) {
+                if (!telegramLinkClient.isLinked(telegramUserId)) {
+                    sendText(chatId, "Associe d'abord ton compte avec /link CODE.");
+                    return;
+                }
+
+                sendText(
+                        chatId,
+                        creditMcpInvoker.getMyCreditRequests(telegramUserId)
+                );
+                return;
+            }
+
             if ("/annuler".equalsIgnoreCase(text)) {
                 drafts.remove(telegramUserId);
                 sendText(chatId, "Demande annulée.");

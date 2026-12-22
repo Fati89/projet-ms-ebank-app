@@ -13,6 +13,7 @@ public class CreditMcpToolFilter implements McpToolFilter {
             McpConnectionInfo connectionInfo,
             McpSchema.Tool tool
     ) {
-        return !tool.name().equals("submit_telegram_credit");
+        return !tool.name().equals("submit_telegram_credit")
+        && !tool.name().equals("get_my_credit_requests");
     }
 }
