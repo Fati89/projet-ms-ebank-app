@@ -3,8 +3,10 @@ package benakka.creditservice.service;
 import benakka.creditservice.entities.Credit;
 import benakka.creditservice.enums.CreditStatus;
 import benakka.creditservice.repository.CreditRepository;
+import benakka.creditservice.dto.CreditDashboardDTO;
+import java.time.Duration;
+import java.time.LocalDate;
 
-import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
@@ -62,6 +64,73 @@ public class CreditService {
         credit.setDecisionAt(LocalDateTime.now());
 
         return creditRepository.save(credit);
+    }
+
+    public CreditDashboardDTO getDashboard(LocalDate from, LocalDate to) {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La date de début doit précéder la date de fin."
+            );
+        }
+
+        LocalDateTime start = from == null ? null : from.atStartOfDay();
+        LocalDateTime endExclusive =
+                to == null ? null : to.plusDays(1).atStartOfDay();
+
+        List<Credit> credits;
+
+        if (start == null && endExclusive == null) {
+            credits = creditRepository.findAll();
+        } else if (start == null) {
+            credits = creditRepository.findByCreatedAtBefore(endExclusive);
+        } else if (endExclusive == null) {
+            credits = creditRepository.findByCreatedAtGreaterThanEqual(start);
+        } else {
+            credits = creditRepository
+                    .findByCreatedAtGreaterThanEqualAndCreatedAtBefore(
+                            start,
+                            endExclusive
+                    );
+        }
+
+        long pending = credits.stream()
+                .filter(credit -> credit.getStatus() == CreditStatus.PENDING)
+                .count();
+
+        long accepted = credits.stream()
+                .filter(credit -> credit.getStatus() == CreditStatus.ACCEPTED)
+                .count();
+
+        long rejected = credits.stream()
+                .filter(credit -> credit.getStatus() == CreditStatus.REJECTED)
+                .count();
+
+        List<Credit> decided = credits.stream()
+                .filter(credit ->
+                        credit.getStatus() == CreditStatus.ACCEPTED
+                                || credit.getStatus() == CreditStatus.REJECTED)
+                .filter(credit ->
+                        credit.getCreatedAt() != null
+                                && credit.getDecisionAt() != null)
+                .toList();
+
+        Double averageHours = decided.isEmpty()
+                ? null
+                : decided.stream()
+                .mapToLong(credit -> Duration.between(
+                        credit.getCreatedAt(),
+                        credit.getDecisionAt()
+                ).toSeconds())
+                .average()
+                .orElse(0.0) / 3600.0;
+
+        return new CreditDashboardDTO(
+                pending,
+                accepted,
+                rejected,
+                averageHours
+        );
     }
 }
 

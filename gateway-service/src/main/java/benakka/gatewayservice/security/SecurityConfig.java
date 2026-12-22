@@ -60,6 +60,12 @@ public class SecurityConfig {
                         )
                         .hasAuthority("CLIENT")
 
+                        .pathMatchers(
+                                HttpMethod.GET,
+                                "/CREDIT-SERVICE/credits/dashboard"
+                        )
+                        .hasAuthority("CONSEILLER")
+
                         // Autres services
                         .pathMatchers("/CUSTOMER-SERVICE/**",
                                 "/EBANK-SERVICE/**")

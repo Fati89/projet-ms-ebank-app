@@ -6,6 +6,9 @@ import benakka.creditservice.entities.Credit;
 import benakka.creditservice.feign.CustomerRestClient;
 import benakka.creditservice.service.CreditService;
 import benakka.creditservice.feign.FeignConfig;
+import benakka.creditservice.dto.CreditDashboardDTO;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 
 import lombok.RequiredArgsConstructor;
 
@@ -90,5 +93,17 @@ public class CreditController {
                 dto.status(),
                 dto.decisionReason()
         );
+    }
+
+    @GetMapping("/dashboard")
+    @PreAuthorize("hasAuthority('CONSEILLER')")
+    public CreditDashboardDTO getDashboard(
+            @RequestParam(name = "from", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+
+            @RequestParam(name = "to", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to
+    ) {
+        return creditService.getDashboard(from, to);
     }
 }
