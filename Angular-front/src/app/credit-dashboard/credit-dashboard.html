@@ -1,0 +1,85 @@
+<div class="container py-4">
+  <h2>Tableau de bord des crédits</h2>
+
+  <form class="row g-3 align-items-end mb-4" (ngSubmit)="loadDashboard()">
+    <div class="col-md-4">
+      <label class="form-label" for="fromDate">Dépôt à partir du</label>
+      <input
+        id="fromDate"
+        class="form-control"
+        type="date"
+        name="fromDate"
+        [(ngModel)]="fromDate">
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label" for="toDate">Dépôt jusqu’au</label>
+      <input
+        id="toDate"
+        class="form-control"
+        type="date"
+        name="toDate"
+        [(ngModel)]="toDate">
+    </div>
+
+    <div class="col-md-4">
+      <button class="btn btn-primary me-2" type="submit">
+        Filtrer
+      </button>
+      <button
+        class="btn btn-outline-secondary"
+        type="button"
+        (click)="clearFilters()">
+        Effacer
+      </button>
+    </div>
+  </form>
+
+  @if (error) {
+    <div class="alert alert-danger">{{ error }}</div>
+  }
+
+  @if (loading) {
+    <p>Chargement des statistiques…</p>
+  }
+
+  @if (dashboard; as stats) {
+    
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card p-3 h-100">
+          <h5>En attente</h5>
+          <p class="display-6 mb-0">{{ stats.pendingCount }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card p-3 h-100">
+          <h5>Acceptées</h5>
+          <p class="display-6 mb-0">{{ stats.acceptedCount }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card p-3 h-100">
+          <h5>Refusées</h5>
+          <p class="display-6 mb-0">{{ stats.rejectedCount }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card p-3 h-100">
+          <h5>Délai moyen de décision</h5>
+
+          @if (stats.averageDecisionDelayHours === null) {
+            <p class="mb-0">Aucune demande traitée</p>
+          } @else {
+            <p class="display-6 mb-0">
+              {{ stats.averageDecisionDelayHours | number:'1.1-1' }} h
+            </p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

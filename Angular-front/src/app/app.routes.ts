@@ -5,6 +5,7 @@ import { roleGuard } from './guards/role-guard';
 import { Unauthorized } from './unauthorized/unauthorized';
 import { Credits } from './credits/credits';
 import { CreditManagement } from './credit-management/credit-management';
+import { CreditDashboardPage } from './credit-dashboard/credit-dashboard';
 
 export const routes: Routes = [
   {
@@ -32,6 +33,12 @@ export const routes: Routes = [
   {
     path: 'credit-management',
     component: CreditManagement,
+    canActivate: [roleGuard],
+    data: { role: 'CONSEILLER' }
+  },
+  {
+    path: 'credit-dashboard',
+    component: CreditDashboardPage,
     canActivate: [roleGuard],
     data: { role: 'CONSEILLER' }
   }

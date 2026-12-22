@@ -2,6 +2,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { HttpParams } from '@angular/common/http';
+import { CreditDashboard } from '../model/credit-dashboard.model';
 
 import {
   Credit,
@@ -48,6 +50,23 @@ export class CreditService {
     return this.http.put<Credit>(
       `${this.api}/${reference}/decision`,
       data
+    );
+  }
+
+  getDashboard(from?: string, to?: string) {
+    let params = new HttpParams();
+
+    if (from) {
+      params = params.set('from', from);
+    }
+
+    if (to) {
+      params = params.set('to', to);
+    }
+
+    return this.http.get<CreditDashboard>(
+      `${this.api}/dashboard`,
+      { params }
     );
   }
 }

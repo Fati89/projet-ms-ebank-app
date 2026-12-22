@@ -81,6 +81,9 @@ click sur le boutton Traiter
 après avoir accepter
 ![img_32.png](img_32.png)
 ![img_33.png](img_33.png)
+### Tableau de bord
+![img_38.png](img_38.png)
+![img_39.png](img_39.png)
 
 ## Telegram
 client mcp avec le role TELEGRAM_LINK
