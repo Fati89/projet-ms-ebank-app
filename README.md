@@ -103,3 +103,6 @@ demande non confirmer (interrompue) ne s'ajoute pas
 
 #### Suivi des demandes via Telegram
 ![img_41.png](img_41.png)
+
+## Notification avec Kafka events
+![img_42.png](img_42.png)

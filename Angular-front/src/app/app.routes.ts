@@ -6,6 +6,7 @@ import { Unauthorized } from './unauthorized/unauthorized';
 import { Credits } from './credits/credits';
 import { CreditManagement } from './credit-management/credit-management';
 import { CreditDashboardPage } from './credit-dashboard/credit-dashboard';
+import {NotificationListComponent} from './notifications/components/notification-list/notification-list';
 
 export const routes: Routes = [
   {
@@ -41,5 +42,7 @@ export const routes: Routes = [
     component: CreditDashboardPage,
     canActivate: [roleGuard],
     data: { role: 'CONSEILLER' }
-  }
+  },
+  {path: 'notifications', component: NotificationListComponent ,canActivate: [roleGuard],
+    data: { role: 'CLIENT' }},
 ];

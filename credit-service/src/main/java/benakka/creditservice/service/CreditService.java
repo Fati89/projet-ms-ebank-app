@@ -2,6 +2,7 @@ package benakka.creditservice.service;
 
 import benakka.creditservice.entities.Credit;
 import benakka.creditservice.enums.CreditStatus;
+import benakka.creditservice.event.CreditEventPublisher;
 import benakka.creditservice.repository.CreditRepository;
 import benakka.creditservice.dto.CreditDashboardDTO;
 import java.time.Duration;
@@ -24,11 +25,13 @@ import java.util.UUID;
 public class CreditService {
 
     private final CreditRepository creditRepository;
+    private final CreditEventPublisher eventPublisher;
 
     public Credit createCredit(Credit credit) {
         credit.setReference("CR-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
         credit.setStatus(CreditStatus.PENDING);
         credit.setCreatedAt(LocalDateTime.now());
+        eventPublisher.publishCreated(creditRepository.save(credit));
         return creditRepository.save(credit);
     }
 
@@ -62,7 +65,7 @@ public class CreditService {
         credit.setStatus(decision);
         credit.setDecisionReason(reason);
         credit.setDecisionAt(LocalDateTime.now());
-
+        eventPublisher.publishDecision(creditRepository.save(credit));
         return creditRepository.save(credit);
     }
 
