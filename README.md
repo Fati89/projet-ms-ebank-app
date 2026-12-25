@@ -1,5 +1,8 @@
 # projet-ms-ebank-app
 
+## Architecture de projet 
+![img_43.png](img_43.png)
+
 ## 1ÈRE PARTIE
 
 ### Customer service
@@ -104,5 +107,5 @@ demande non confirmer (interrompue) ne s'ajoute pas
 #### Suivi des demandes via Telegram
 ![img_41.png](img_41.png)
 
-## Notification avec Kafka events
+## Notification avec Kafka 
 ![img_42.png](img_42.png)
